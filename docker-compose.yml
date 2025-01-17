@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  web:
+    container_name: emdc-web
+    build:
+      context: ../frontend/
+      dockerfile: ../frontend/Dockerfile
+      target: dev
+    init: true
+    volumes:
+      - type: bind
+        source: ../frontend/
+        target: /home/node/app/
+      - type: volume
+        target: /home/node/app/node_modules
+      - type: bind
+        source: ../frontend/vite.config.ts
+        target: /home/node/app/vite.config.ts
+    environment:
+      - VITE_BACKEND_URL=http://django-api:7004/
+    ports:
+      - 7001:5173
+
+  django-api:
+    container_name: emdc-django-api
+    build:
+      context: ../backend/
+      dockerfile: ../backend/Dockerfile
+    ports:
+      - 7004:7004
+    volumes:
+      - ../backend/emdcbackend:/backend
+    environment:
+      - DEBUG=1
