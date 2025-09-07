@@ -1,0 +1,13 @@
+# Compose overrides & env
+.env
+.env.*
+!.env.docker.example
+
+# Generated / runtime stuff
+*.log
+*.pid
+
+# Local volumes/bind mounts (if you mirror them here)
+pgdata/
+redisdata/
+data/
