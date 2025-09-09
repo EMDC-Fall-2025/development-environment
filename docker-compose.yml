@@ -23,6 +23,7 @@ services:
       - 7001:5173
 
   db:
+ 
     image: postgres:16
     container_name: emdc-db
     restart: unless-stopped
