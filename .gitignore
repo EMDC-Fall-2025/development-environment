@@ -1,6 +1,5 @@
 # Compose overrides & env
 .env
-.env.*
 !.env.docker.example
 
 # Generated / runtime stuff
