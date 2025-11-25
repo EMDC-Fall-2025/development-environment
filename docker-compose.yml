@@ -21,25 +21,25 @@ services:
       - PROXY_TARGET=http://django-api:7004
     ports:
       - 7001:5173
-
-  db:
+  #used for local instance
+  # db:
  
-    image: postgres:16
-    container_name: emdc-db
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    ports:
-      - "5433:5432"   
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
+  #   image: postgres:16
+  #   container_name: emdc-db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: ${POSTGRES_DB}
+  #     POSTGRES_USER: ${POSTGRES_USER}
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #   ports:
+  #     - "5433:5432"   
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 20
 
   django-api:
     container_name: emdc-django-api
@@ -51,16 +51,20 @@ services:
     volumes:
       - ../backend/emdcbackend:/backend
     environment:
+      # Django settings
       DEBUG: ${DEBUG}
-      POSTGRES_HOST: db           
-      POSTGRES_PORT: ${POSTGRES_PORT}  # 5432 (inside container)
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+
+      # Database configuration (from .env / shell)
+      # These point to Supabase in your .env for hosted/remote DB usage.
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
-    depends_on:
-      db:
-        condition: service_healthy
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+    #depends_on:
+      #b:
+        #condition: service_healthy
 
-volumes:
-  pgdata:
+#volumes:
+  #pgdata:
